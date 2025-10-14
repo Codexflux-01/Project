@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behance</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+    .r::before,
+    .r::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #ccc;
+    }
+    
+    .r:not(:empty)::before {
+      margin-right: .5em;
+    }
+
+    .r:not(:empty)::after {
+      margin-left: .5em;
+    }
+
+     .category-card {
+      width: 140px;
+      height: 50px;
+      background-color: #111;
+      color: white;
+      border-radius: 8px;
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+    }
+
+    .category-card:hover {
+      background-color: #222;
+      cursor: pointer;
+    }
+
+    .category-card i {
+      margin-right: 5px;
+    }
+
+    .scrolling-wrapper {
+      display: flex;
+      overflow-x: auto;
+      padding: 10px;
+    }
+
+    .scrolling-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+     /* Hover animation */
+    .mebu {
+      width: 30vh;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    @media (min-width: 576px) {
+      .nav-items.dropdown:hover .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+    .search-bar {
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      background: #fff;
+    }
+    .search-input {
+      border: none;
+      outline: none;
+      flex: 1;
+      margin: 0 10px;
+    }
+    .search-input::placeholder {
+      color: #aaa;
+    }
+    .btn-circle {
+      border-radius: 50px;
+      border: 1px solid #ddd;
+      padding: 6px 16px;
+      background: #fff;
+    }
+    .search-container {
+      background-color: #fff;
+      border-radius: 25px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .search-input {
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+    .icon-btn {
+      border: none;
+      background: none;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 6px 12px;
+      font-weight: 500;
+    }
+    .tab-btn.active {
+      background-color: #f0f0f0;
+      border-radius: 12px;
+    }
+    #dropdown-mega {
+      width: 50vw;
+      left: 100%;
+      margin-left: -50vw;
+      background-color: #fdfaf7;
+      border-top: 2px solid #e6e0db;
+      padding: 1.5rem;
+      margin-top: 20px;
+    }
+    @media(max-width: 991px){
+      #dropdown-mega{
+        width: 100%;
+        margin: 0;
+        position: static;
+        padding: 1rem;
+      }
+    }
+    /* Custom dropdown on hover for lg and up */
+    @media (min-width: 992px) {
+      .navbar .dropdown:hover .dropdown-menu {
+        display: block;
+      }
+    }
+
+    /* Remove dropdown toggle arrow if needed */
+    .dropdown-toggle::after {
+      display: none;
+    }
+
+    .offcanvas-body a {
+      font-weight: 600;
+      color: #000;
+      display: block;
+      padding: 0.5rem 1rem;
+    }
+
+    .footer-links {
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.25rem 1rem;
+    }
+
+    .footer-links img {
+      margin-right: 8px;
+    }
+    .scrollbtns{
+      overflow-x: auto;
+    }
+    .scrollbtns::-webkit-scrollbar{
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<!-- ========== Desktop Navbar ========== -->
+<nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm px-3 d-none d-lg-flex fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">Behance</a>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" href="index.html">Explore</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" href="#">Jobs</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle fw-semibold" href="#">Resources</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Overview</a></li>
+            <li><a class="dropdown-item" href="#">Career Guide</a></li>
+            <li><a class="dropdown-item" href="#">Commissioned Projects</a></li>
+            <li><a class="dropdown-item" href="#">Creative Apprenticeship</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle fw-semibold" href="hire.html">Hire</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#"><i class="bi bi-file-spreadsheet" style="margin-right: 5px;"></i>Hiring dashboard</a></li>
+            <li><a class="dropdown-item" href="#"><i class="bi bi-search" style="margin-right: 5px;"></i>Free lancer</a></li>
+            <li><a class="dropdown-item" href="#"><i class="bi bi-info-circle" style="margin-right: 5px;"></i>Hiring behance</a></li>
+            <li><a class="dropdown-item" href="#"><i class="bi bi-plus-circle" style="margin-right: 5px;"></i>Create new job</a></li>
+            <hr>
+            <div style="opacity: 0.4;">
+                <li><a class="dropdown-item" href="#">Logo designers</a></li>
+                <li><a class="dropdown-item" href="#">Brand designers</a></li>
+                <li><a class="dropdown-item" href="#">Website designers</a></li>
+                <li><a class="dropdown-item" href="#">Illurstrate</a></li>
+                <li><a class="dropdown-item" href="#">Social media designers</a></li>
+            </div>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="d-flex gap-2">
+      <a href="start.html" class="btn btn-primary fw-semibold rounded-pill">Start Free Trial</a>
+      <a href="#" class="btn btn-outline-primary fw-semibold rounded-pill">Sign In</a>
+      <li class="nav-items dropdown " style="list-style-type: none;">
+            <a href="#" class="fw-bold text-decoration-none text-center text-black" id="abdul">
+            <i class="bi bi-file-pdf"></i>Adobeh</a>
+            <ul class="dropdown-menu mebu" id="dropdown-mega" >
+                        <!-- Item 1 -->
+                         <li>
+                            <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <img src="11.png" width="35px" class="me-3" alt="Adobe">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 fw-semibold">Go to adobe.com</h6>
+                                    <small class="text-muted">Access your apps, services, files, and more</small>
+                                </div>
+                                <i class="bi bi-arrow-right text-primary fs-5 ms-2"></i>
+                            </a>
+                         </li>
+
+                        <!-- Item 2 -->
+                         <li>
+                            <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <img src="22.png" width="35x" class="me-3" alt="Adobe Express">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 fw-semibold">Get Adobe Express free</h6>
+                                    <small class="text-muted">Quickly make content from thousands of free templates</small>
+                                </div>
+                                <i class="bi bi-arrow-right text-primary fs-5 ms-2"></i>
+                            </a>
+                         </li>
+
+                        <!-- Item 3 -->
+                         <li>
+                            <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <img src="33.png" width="35px" class="me-3" alt="Adobe Stock">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 fw-semibold">30-day free trial of Adobe Stock</h6>
+                                    <small class="text-muted">835M+ assets, plus edit with ease using generative AI</small>
+                                </div>
+                                <i class="bi bi-arrow-right text-primary fs-5 ms-2"></i>
+                            </a>
+                         </li>
+
+                        <!-- Item 4 -->
+                            <li>
+                            <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <img src="44.png" width="35px" class="me-3" alt="Behance">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 fw-semibold">7 day free trial of Behance Pro</h6>
+                                    <small class="text-muted">Supercharge your creative career with Behance Pro</small>
+                                </div>
+                                <i class="bi bi-arrow-right text-primary fs-5 ms-2"></i>
+                            </a>
+                         </li>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== Mobile Navbar ========== -->
+<nav class="navbar bg-white border-bottom shadow-sm px-3 py-2 d-lg-none fixed-top">
+  <div class="d-flex justify-content-between w-100 align-items-center">
+    <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">
+      <i class="bi bi-list fs-3"></i>
+    </button>
+    <a class="navbar-brand fw-bold m-0" href="#">Behance</a>
+    <a href="#" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">Log In</a>
+    <a href="start.html" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">Start Your free trial</a>
+  </div>
+</nav>
+
+<!-- ========== Offcanvas Menu ========== -->
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="offcanvasMenu">
+  <div class="offcanvas-header">
+    <h5 class="fw-bold">Menu</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column justify-content-between">
+    <!-- Top Links -->
+    <div>
+      <a href="index.html">Explore</a>
+      <a href="#">Jobs</a>
+
+      <!-- Resources Dropdown -->
+      <div class="dropdown">
+        <a class="dropdown-toggle d-flex justify-content-between align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+          Resources <i class="bi bi-caret-down-fill"></i>
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Overview</a></li>
+          <li><a class="dropdown-item" href="#">Career Guide</a></li>
+          <li><a class="dropdown-item" href="#">Commissioned Projects</a></li>
+          <li><a class="dropdown-item" href="#">Creative Apprenticeship</a></li>
+        </ul>
+      </div>
+
+      <!-- Hire Dropdown -->
+      <div class="dropdown mt-2">
+        <a class="dropdown-toggle d-flex justify-content-between align-items-center" href="" role="button" data-bs-toggle="dropdown">
+          Hire <i class="bi bi-caret-down-fill"></i>
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="hire.html">Hire</a></li>
+          <li><a class="dropdown-item" href="#">Hiring Dashboard</a></li>
+          <li><a class="dropdown-item" href="#">Freelancer</a></li>
+          <li><a class="dropdown-item" href="#">Create New Job</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-4">
+      <div class="dropdown">
+        <a class="dropdown-toggle d-flex justify-content-between align-items-center footer-links" href="#" data-bs-toggle="dropdown">
+          More Behance <i class="bi bi-caret-down-fill"></i>
+        </a>
+      </div>
+
+      <div class="dropdown">
+        <a class="dropdown-toggle d-flex justify-content-between align-items-center footer-links" href="#" data-bs-toggle="dropdown">
+          English <i class="bi bi-caret-down-fill"></i>
+        </a>
+      </div>
+
+      <a href="#" class="footer-links">TOU</a>
+      <a href="#" class="footer-links">Privacy</a>
+      <a href="#" class="footer-links">Community</a>
+      <a href="#" class="footer-links">Help</a>
+      <a href="#" class="footer-links">Cookie Preferences</a>
+      <a href="#" class="footer-links">Do not sell or share my info</a>
+
+      <!-- Adobe Logo + Links -->
+      <div class="footer-links d-flex align-items-center mt-3">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Adobe_Systems_logo_and_wordmark.svg/64px-Adobe_Systems_logo_and_wordmark.svg.png" width="20">
+        <strong>Adobe</strong>
+      </div>
+      <a href="#" class="footer-links">Go to adobe.com</a>
+      <a href="#" class="footer-links">Get Adobe Express free</a>
+    </div>
+  </div>
+</div>
+
+    <!-- section 1 -->
+    <section class=" container-fluid align-items-center row d-flex d-none d-xl-block m-0 jj" style=" height: 80vh; background-color: lightgray;">
+        <div class="row " style="height: 70vh;">
+            <div class="col-3  position-relative" style="height: 70vh; background-blend-mode:darken;">
+                
+                <div style="position: absolute;top: 0; bottom:0; background-color: black; z-index: 4;"></div>
+            <div class="" width="150px" height="150px" style="position: absolute; top:100px; left: 0px;">
+                <img src="1a.webp" alt="" width="150px" height="150px">
+            </div>
+            <div style="position: absolute; top:100px; left: 180px;">
+                <img src="2a.webp" alt="" width="100px" height="100px">
+            </div>
+            <div style="position: absolute; top:230px; left: 180px;">
+                <img src="3a.webp" alt="" width="200px" height="200px">
+            </div>
+            <div style="position: absolute; top:280px; left: 10px;">
+                <img src="5a.webp" alt="" width="150px" height="150px">
+            </div>
+            <div style="position: absolute; top:440px; left: 40px;">
+                <img src="6a.webp" alt="" width="150px" height="150px">
+            </div>
+            <div style="position: absolute; top:450px; left: 200px;">
+                <img src="7a.webp" alt="" width="100px" height="100px">
+            </div>
+            </div>
+            <div class="col-6  align-items-center d-flex flex-column justify-content-center gap-3" style="height: 70vh; background-color: lightgray;">
+                <p class="fw-bolder " style="font-size: 4rem; text-align: center; ">The World’s <br> <span class="text-primary " style="margin-top: -10px;">Best Creators</span>  <br> Are On Behance</p>
+                <p class="fw-light fs-5 m-0" style=" text-align: center; ">A comprehensive platform to help hirers and creators <br>navigate the creative world from discovering inspiration,  <br> to connecting with one another</p>
+                <div>
+                    <button class="btn btn-primary px-4 boarder rounded-5"  type="submit">Join Behance</button>
+                    <button type="button" class="btn btn-outline-primary px-4 boarder rounded-5">Explore Work</button>
+                </div>
+            </div>
+            <div class="col-3 position-relative" style="margin-left: -5vh;">
+            <div>
+                <img src="7a.webp" alt="" width="100px;" height="100px;" style="position: absolute; top:130px; left: 230px;">
+            </div>
+            <div>
+                <img src="8a.webp" alt="" width="150px;" height="150px;" style="position: absolute; top:100px; left: 345px;">
+            </div>
+            <div>
+                <img src="9a.webp" alt="" width="150px;" height="150px;" style="position: absolute; top:270px; left: 310px;">
+            </div>
+            <div>
+                <img src="10a.webp" alt="" width="100px;" height="100px;" style="position: absolute; top:270px; left: 200px;">
+            </div>
+            <div>
+                <img src="11a.webp" alt="" width="150px;" height="150px;" style="position: absolute; top:440px; left: 250px;">
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container-fluid py-3 px-3 position-sticky bg-light d-none d-md-block" style="top: 55px;">
+  <div class="d-flex align-items-center justify-content-between w-100">
+
+    <!-- Left: Filter Button -->
+    <button class="btn btn-circle d-flex align-items-center">
+        <i class="bi bi-sliders2 me-2"></i> Filter
+      </button>
+
+    <!-- Center: Search + Tabs -->
+    <div class="flex-grow-1 mx-3">
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search Behance..." />
+        <button class="tab-btn active">Projects</button>
+        <button class="tab-btn">People</button>
+        <button class="tab-btn">Assets</button>
+        <button class="tab-btn">Images</button>|
+        <i class="bi bi-cloud mx-4"></i>
+      </div>
+    </div>
+
+    <!-- Right: Icons & Recommended -->
+    <div class="d-flex align-items-center">
+      <i class="bi bi-filter"></i>
+      <div class="dropdown">
+        <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          Recommended
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Recommended</a></li>
+          <li><a class="dropdown-item" href="#">Curated</a></li>
+          <li><a class="dropdown-item" href="#">Most Appreciated</a></li>
+          <li><a class="dropdown-item" href="#">Most Viewed</a></li>
+          <li><a class="dropdown-item" href="#">Most Dicussed</a></li>
+          <li><a class="dropdown-item" href="#">Most Recent</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="scrollbtns  d-flex gap-3 p-3 m-3 w-100 m-0" >
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">For You</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Following</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Best of Behance</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Graphic Design</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Photography</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Illustration</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">UI/UX</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Architecture</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Product Design</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">FashionDark</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Advertising</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Fine Arts</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Crafts</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Game Design</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Sound</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Creative Challenges</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Photoshop</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Lightroom</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Illustrator</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">InDesign</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">XD</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Premiere Pro</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">After Effects</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Illustrator</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Architecture</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Product Design</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">FashionDark</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Advertising</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Fine Arts</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Crafts</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Game Design</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Sound</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Creative Challenges</button>
+        <button type="button" class="scrollbtnsbutton  btn   px-4 boarder " style="border-radius: 5px !important; background-color: black; opacity: 0.7; color: white;">Photoshop</button>
+    </div>
+</div>
+<div class="bigcontainers row d-flex justify-content-between col-12 m-0 mt-3">
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12" style="height: 350px;">
+                <img src="welcome-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">LA Galerie Museum | Brand <br> identity</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="bag-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Rokka´s Trading</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="animated-kingdom-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Tev</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="animated-female-player-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">CIRQUE DU SOLEIL PAR <br> AUDREY ST-LAURENT</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12" style="height: 350px;">
+                <img src="animated-restaurant.png" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">La Pepa</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="bakers-bread-md.png" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">C'EST ARCHISIMPLE (n°7)</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="bag-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Rokka´s Trading</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="beach-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Amics del Clínic</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="blue-car-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">ANTI-ROBOT CLUB</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="chinise-md.png" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Credit Debit</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="couple-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">IGC INSTITUTE OF GLOBAL <br> CITIZENSHIP</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="days-of-summer.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">LOGOS & MARKS VOL. 7</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="fine-lady-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Glafio – Modern Sans Serif <br> Inktrap</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="green-car-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Ola Friend</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="hill-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Mystérieuses Constellations <br> (Fleurus) — Book</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="sunshine-flower-md.png" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">CARBO - Brand Book for Bead <br> Manufacturing</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="orange-juice.png" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Liquefied Light</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="pad-md.png" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Not All Architecture</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="real-barrier-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Logo Collection Vol.1</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="welcome-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Rokka´s Trading</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="butter.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Rokka´s Trading</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="faina-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Rokka´s Trading</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="card-hand-md.jpg" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Rokka´s Trading</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-5 mt-5 col-lg-2 col-md-4 col-sm-6 col-12 " style="height: 350px;">
+                <img src="logofolio-md.png" alt="" width="100%" height="100%">
+                <div>
+                    <div class="d-flex justify-content-between p-2">
+                        <p class="fw-bold " style="font-size:small;">Rokka´s Trading</p>
+                        <div class="d-flex gap-3">
+                            <p>16<i class="bi bi-hand-thumbs-up-fill"></i></p>
+                            <p>32<i class="bi bi-eye-fill"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+
+        <div class="container" style=" text-align: center; max-width: 400px; width: 100%; margin-top: 30px;">
+    <h2 style=" margin-bottom: 20px; font-size: 15px;" >Sign in to search the world's largest<br>creative network</h2>
+
+    <button class="btn" style="display: flex;align-items: center;justify-content: center;width: 100%; padding: 12px;
+      margin: 10px 0;border: 1px solid #ccc;border-radius: 25px;background-color: #fff;cursor: pointer;font-weight: bold;">
+      <img src="https://img.icons8.com/color/48/000000/google-logo.png" style="width: 20px;height: 20px; margin-right: 10px;"/> Continue with Google</button>
+    <button class="btn" style="display: flex;align-items: center;justify-content: center;width: 100%; padding: 12px;
+      margin: 10px 0;border: 1px solid #ccc;border-radius: 25px;background-color: #fff;cursor: pointer;font-weight: bold;">
+        <img src="https://img.icons8.com/color/48/000000/facebook-new.png" style="width: 20px;height: 20px; margin-right: 10px;"/> Continue with Facebook</button>
+    <button class="btn" style="display: flex;align-items: center;justify-content: center;width: 100%; padding: 12px;
+      margin: 10px 0;border: 1px solid #ccc;border-radius: 25px;background-color: #fff;cursor: pointer;font-weight: bold;">
+        <img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" style="width: 20px;height: 20px; margin-right: 10px;"/> Continue with Apple</button>
+
+    <div class="view-more" style="color: #007bff;font-size: 14px;cursor: pointer;margin-top: 5px;">View more</div>
+
+    <div class="divider r" style="display: flex; align-items: center;text-align: center; margin: 20px 0;">Or</div>
+
+    <div  style="text-align: left;">
+      <label for="email" style="display: block; margin-bottom: 5px;font-weight: bold;">Email address</label>
+      <input type="email" id="email" placeholder="Enter your email" style="width: 100%;padding: 10px;border-radius: 5px;border: 1px solid #ccc;"/>
+    </div>
+
+    <button class="submit-btn" style="background-color: black;color: white;border: none;padding: 10px 20px;border-radius: 20px;margin-top: 10px;cursor: pointer;">Continue</button>
+        </div>
+
+    <div class="w-100 text-center py-2" style="background:#fff; border-bottom:1px solid #ddd; font-size:14px;">
+        <div class="container mt-5">
+  <div class="rounded-pill shadow-sm"style="height: 10px;width: 100%;background: linear-gradient(to right, #7d7dff,#ffe600,#ff5722,#ffd1dc,#ff5722,#00bcd4,#7d7dff);">
+  </div>
+</div>
+        <strong>Upgrade to Behance Pro today:</strong> Get advanced analytics, a custom portfolio website, and more features to grow your creative career. 
+        <a href="#" style="color:#0057ff; text-decoration:none;">Start your 7 day free trial</a>
+    </div>
+
+
+<!-- Footer Section -->
+<footer class="w-100" style="background:#111; color:#fff; font-size:14px; margin-bottom: 40px;">
+  <div class="container py-5">
+    <div class="row">
+      <!-- Logo -->
+      <div class="col-12 col-md-3 mb-4">
+        <h3 style="font-weight:bold;">Bēhance</h3>
+      </div>
+
+      <!-- Built For Creatives -->
+      <div class="col-6 col-md-2 mb-4">
+        <h6 style="font-weight:bold;">Built For Creatives</h6>
+        <ul class="list-unstyled mt-3">
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Try Behance Pro</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Find Inspiration</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Get Hired</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Sell Creative Assets</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Sell Freelance Services</a></li>
+        </ul>
+      </div>
+
+      <!-- Find Talent -->
+      <div class="col-6 col-md-2 mb-4">
+        <h6 style="font-weight:bold;">Find Talent</h6>
+        <ul class="list-unstyled mt-3">
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Post a Job</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Graphic Designers</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Photographers</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Video Editors</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Web Designers</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Illustrators</a></li>
+        </ul>
+      </div>
+
+      <!-- Behance -->
+      <div class="col-6 col-md-2 mb-4">
+        <h6 style="font-weight:bold;">Behance</h6>
+        <ul class="list-unstyled mt-3">
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">About Behance</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Adobe Portfolio</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Download the App</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Blog</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Careers</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Help Center</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Contact Us</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;">Login</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div class="col-6 col-md-2 mb-4">
+        <h6 style="font-weight:bold;">Social</h6>
+        <ul class="list-unstyled mt-3">
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;"><i class="bi bi-twitter-x me-2"></i>Twitter</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;"><i class="bi bi-pinterest me-2"></i>Pinterest</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;"><i class="bi bi-facebook me-2"></i>Facebook</a></li>
+          <li style="margin-bottom: 20px;"><a href="#" style="color:#fff; text-decoration:none;"><i class="bi bi-linkedin me-2"></i>LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="w-100" style="border-top:1px solid #444; padding:15px 0; font-size:13px;">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start">
+      <div class="mb-2 mb-md-0">
+        <i class="bi bi-adobe"></i> Adobe © 2025 Adobe Inc. All rights reserved.
+      </div>
+      <div>
+        <a href="#" style="color:#fff; margin:0 8px; text-decoration:none;">English</a> -
+        <a href="#" style="color:#fff; margin:0 8px; text-decoration:none;">TOU</a>
+        <a href="#" style="color:#fff; margin:0 8px; text-decoration:none;">Privacy</a>
+        <a href="#" style="color:#fff; margin:0 8px; text-decoration:none;">Community</a>
+        <a href="#" style="color:#fff; margin:0 8px; text-decoration:none;">Cookie preferences</a>
+        <a href="#" style="color:#fff; margin:0 8px; text-decoration:none;">Do not sell or share my personal information</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="d-flex justify-content-center  align-items-center d-none d-md-block"
+     style="position: fixed; bottom: 0; width: 100%; height: 40px; background-color: #f8f9fa;
+     border-top: 1px solid #ddd; white-space: nowrap; padding: 0 10px; font-size: 13px;">
+
+    <!-- Left side: links -->
+    <div class="d-flex align-items-center gap-2" style="white-space: nowrap;">
+      <span>More Behance</span>
+      <span>|</span>
+      <span>English</span>
+      <span>|</span>
+      <a href="#" class="text-decoration-none text-dark">Try Behance Pro</a>
+      <span>|</span>
+      <a href="#" class="text-decoration-none text-dark">TOU</a>
+      <a href="#" class="text-decoration-none text-dark">Privacy</a>
+      <a href="#" class="text-decoration-none text-dark">Community</a>
+      <a href="#" class="text-decoration-none text-dark">Help</a>
+      <a href="#" class="text-decoration-none text-dark">Cookie preferences</a>
+      <a href="#" class="text-decoration-none text-dark">Do not sell or share my personal information</a>
+    </div>
+
+    <!-- Right side: Adobe logo -->
+    <div class="d-flex align-items-center" style="white-space: nowrap;">
+      <i class="bi bi-file-pdf"></i> 
+      <span>Adobe</span>
+    </div>
+
+  </div>
+  
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
